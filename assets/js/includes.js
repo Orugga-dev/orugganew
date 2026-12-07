@@ -16,6 +16,18 @@
   const ROOT = isWork ? "../../" : "../";
   const PAGES = isWork ? "../" : "./";
 
+  // Known pages (same file names in /es and /en)
+  const KNOWN_PAGES = ["index", "services", "about-us", "contact"];
+  const KNOWN_WORK = ["adia", "cinemark-ticketing", "fintech-lending", "latin-energy-invoices"];
+
+  // Path of the equivalent page inside the other language folder (relative to that folder)
+  function switchTarget(p) {
+    const m = p.match(/\/(?:en|es)\/(work\/)?([a-z0-9-]+)\.html$/i);
+    if (!m) return "index.html";
+    const known = m[1] ? KNOWN_WORK : KNOWN_PAGES;
+    return known.includes(m[2]) ? `${m[1] || ""}${m[2]}.html` : "index.html";
+  }
+
   // Relative paths (GitHub Pages safe)
   const P = {
     // ✅ Language-specific partials (same structure/classes, only copy changes)
@@ -24,9 +36,9 @@
 
     logo: `${ROOT}assets/img/orugga_logo_white_transparent_wgreen.png`,
 
-    // Keep it simple for now: language switch goes to the other language home.
-    // (If later you add /es/services.html or /es/about-us.html, we can map per-page)
-    switchTo: `${ROOT}${isEN ? "es" : "en"}/index.html`,
+    // Language switch goes to the SAME page in the other language (same file name,
+    // same work/ subfolder if applicable). Unknown paths fall back to that language's index.html.
+    switchTo: `${ROOT}${isEN ? "es" : "en"}/${switchTarget(path)}`,
   };
 
   /**
@@ -35,7 +47,7 @@
    * - Home        → index.html
    * - Services    → services.html (ALWAYS, hero at top)
    * - About us    → about-us.html (ALWAYS, hero at top)
-   * - Contact     → contact.html (EN) / index#contacto (ES for now)
+   * - Contact     → contact.html (both languages)
    */
   function getRoutes(language) {
     if (language === "en") {
@@ -47,7 +59,7 @@
       };
     }
 
-    // Spanish: keep consistent. If you don't have these pages in /es yet, adjust later.
+    // Spanish: same page structure as English.
     return {
       home: `${PAGES}index.html`,
       services: `${PAGES}services.html`,
