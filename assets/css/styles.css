@@ -51,6 +51,9 @@ body{
   width:auto;
   display:block;
 }
+@media (min-width:768px){
+  .logo-img{ height:56px; }
+}
 
 .nav{
   display:flex;
@@ -493,6 +496,9 @@ body{
   height: 36px; /* antes 44px */
   opacity: .98;
   transform: translateY(-0.5px);
+}
+@media (min-width:768px){
+  .header.is-scrolled .logo-img{ height: 44px; }
 }
 
 /* opcional: links un poquito más “tight” */
