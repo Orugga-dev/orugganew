@@ -8,7 +8,7 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 
-  <title>Casos — Trabajo real, resultados reales | Orugga</title>
+  <title>Casos: trabajo real, resultados reales | Orugga</title>
   <meta name="description" content="Casos de Orugga: plataforma de crédito online, Cinemark Mobile Ticketing, AdIA y automatización de facturas para Latin Energy Group.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.orugga.com/es/work/index.html">
@@ -18,12 +18,12 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Orugga">
-  <meta property="og:title" content="Casos — Trabajo real, resultados reales | Orugga">
+  <meta property="og:title" content="Casos: trabajo real, resultados reales | Orugga">
   <meta property="og:description" content="Plataforma de crédito, ticketing mobile, producto de IA y automatización de facturas: proyectos reales de Orugga.">
   <meta property="og:url" content="https://www.orugga.com/es/work/index.html">
   <meta property="og:image" content="https://www.orugga.com/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Casos — Trabajo real, resultados reales | Orugga">
+  <meta name="twitter:title" content="Casos: trabajo real, resultados reales | Orugga">
   <meta name="twitter:description" content="Plataforma de crédito, ticketing mobile, producto de IA y automatización de facturas: proyectos reales de Orugga.">
   <meta name="twitter:image" content="https://www.orugga.com/assets/img/og-image.jpg">
 
@@ -36,7 +36,9 @@
     :root { color-scheme: dark; }
     body { background: radial-gradient(1200px 600px at 10% 5%, rgba(16,185,129,0.10), transparent 55%), radial-gradient(800px 400px at 90% 15%, rgba(56,189,248,0.08), transparent 55%), #05070f; }
     .noise { position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
-    .service-tag { display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6FBF8E;border:1px solid rgba(111,191,142,0.3);border-radius:999px;padding:3px 10px;margin-bottom:1rem; }
+    .hero-particles { position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;-webkit-mask-image:radial-gradient(circle at 45% 30%,black 62%,transparent 96%);mask-image:radial-gradient(circle at 45% 30%,black 62%,transparent 96%); }
+    .hero-content { position:relative;z-index:1; }
+    .service-tag { align-self:flex-start;display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6FBF8E;border:1px solid rgba(111,191,142,0.3);border-radius:999px;padding:3px 10px;margin-bottom:1rem; }
     .case-teaser { border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;transition:border-color 0.2s;text-decoration:none; }
     .case-teaser:hover { border-color:rgba(111,191,142,0.3); }
   </style>
@@ -49,12 +51,18 @@
   <div class="noise"></div>
   <div id="siteHeader"></div>
 
-  <main class="mx-auto max-w-7xl px-6 pt-20 md:pt-28 pb-24">
-    <p class="text-xs uppercase tracking-[0.22em] text-slate-500">Casos</p>
-    <h1 class="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">Trabajo real, resultados reales.</h1>
-    <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-2xl">Algunos de los proyectos que definen lo que hacemos.</p>
+  <main>
+    <section class="relative overflow-hidden min-h-[40vh]">
+      <canvas id="heroParticles" class="hero-particles"></canvas>
+      <div class="hero-content mx-auto max-w-7xl px-6 pt-20 md:pt-28 pb-16">
+        <p class="text-xs uppercase tracking-wider text-slate-500 mb-4">Casos</p>
+        <h1 class="hero-title max-w-4xl">Trabajo real, <span class="text-[color:var(--accent)]">resultados</span> reales.</h1>
+        <p class="mt-6 max-w-2xl text-lg text-slate-300 leading-relaxed">Algunos de los proyectos que definen lo que hacemos.</p>
+      </div>
+    </section>
 
-    <section class="mt-12">
+    <div class="mx-auto max-w-7xl px-6 pb-24">
+    <section>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <a href="./fintech-lending.html" class="case-teaser group">
             <span class="service-tag">Fintech</span>
@@ -70,13 +78,13 @@
           </a>
           <a href="./adia.html" class="case-teaser group">
             <span class="service-tag">Producto de IA</span>
-            <h3 class="text-base font-semibold text-white group-hover:text-[color:var(--accent)] transition">AdIA — Ejecución Creativa con IA</h3>
+            <h3 class="text-base font-semibold text-white group-hover:text-[color:var(--accent)] transition">AdIA: Ejecución Creativa con IA</h3>
             <p class="text-sm text-slate-400">Cofundamos y construimos todo el stack de IA. En producción con Netflix, Disney, HBO y Samsung.</p>
             <span class="text-xs text-[color:var(--accent)] mt-auto">Ver prueba de IA →</span>
           </a>
           <a href="./latin-energy-invoices.html" class="case-teaser group">
             <span class="service-tag">Automatización IA</span>
-            <h3 class="text-base font-semibold text-white group-hover:text-[color:var(--accent)] transition">Latin Energy Group — Facturas sin procesamiento manual</h3>
+            <h3 class="text-base font-semibold text-white group-hover:text-[color:var(--accent)] transition">Latin Energy Group: facturas sin procesamiento manual</h3>
             <p class="text-sm text-slate-400">Pipeline completo de extracción de facturas. Múltiples formatos, 5 semanas, cero carga manual.</p>
             <span class="text-xs text-[color:var(--accent)] mt-auto">Ver prueba de automatización →</span>
           </a>
@@ -94,11 +102,13 @@
       <p class="text-sm text-slate-400 mb-6">Contanos qué necesitás y vemos cómo ayudarte.</p>
       <a href="../contact.html" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-slate-100 transition">Contactanos</a>
     </div>
+    </div>
 
   </main>
 
   <div id="siteFooter"></div>
   <script src="../../assets/js/includes.js"></script>
+  <script src="../../assets/js/hero-particles.js"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
