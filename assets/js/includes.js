@@ -18,10 +18,12 @@
 
   // Known pages (same file names in /es and /en)
   const KNOWN_PAGES = ["index", "services", "about-us", "contact"];
-  const KNOWN_WORK = ["adia", "cinemark-ticketing", "fintech-lending", "latin-energy-invoices"];
+  const KNOWN_WORK = ["index", "adia", "cinemark-ticketing", "fintech-lending", "latin-energy-invoices"];
 
   // Path of the equivalent page inside the other language folder (relative to that folder)
   function switchTarget(p) {
+    // /es/work/ (no file) -> work/index.html
+    if (/\/(?:en|es)\/work\/$/.test(p)) return "work/index.html";
     const m = p.match(/\/(?:en|es)\/(work\/)?([a-z0-9-]+)\.html$/i);
     if (!m) return "index.html";
     const known = m[1] ? KNOWN_WORK : KNOWN_PAGES;
@@ -50,10 +52,14 @@
    * - Contact     → contact.html (both languages)
    */
   function getRoutes(language) {
+    // Work index: from /work/* pages it is a sibling file; from the rest it is inside work/
+    const WORK = isWork ? "./index.html" : `${PAGES}work/index.html`;
+
     if (language === "en") {
       return {
         home: `${PAGES}index.html`,
         services: `${PAGES}services.html`, // ✅ ALWAYS PAGE
+        work: WORK,
         about: `${PAGES}about-us.html`,    // ✅ ALWAYS PAGE
         contact: `${PAGES}contact.html`,   // ✅ CONTACT PAGE
       };
@@ -63,6 +69,7 @@
     return {
       home: `${PAGES}index.html`,
       services: `${PAGES}services.html`,
+      work: WORK,
       about: `${PAGES}about-us.html`,
       contact: `${PAGES}contact.html`,
     };
@@ -184,9 +191,9 @@
       if (routes[key]) a.href = routes[key];
     });
 
-    // On case-study pages no menu item is the "current page"
+    // Work index and case-study pages all highlight "work"
     const currentPage =
-      isWork ? null :
+      isWork ? "work" :
       path.includes("/services.html") ? "services" :
       path.includes("/about-us.html") ? "about" :
       path.includes("/contact.html") ? "contact" :

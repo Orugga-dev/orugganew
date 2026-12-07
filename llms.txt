@@ -11,6 +11,8 @@
 - [About ES](/es/about-us.html)
 - [Contact EN](/en/contact.html)
 - [Contact ES](/es/contact.html)
+- [Work EN](/en/work/index.html)
+- [Work ES](/es/work/index.html)
 
 ## Services
 - [AI product engineering](/en/services.html#services)

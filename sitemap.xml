@@ -75,6 +75,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.orugga.com/en/work/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orugga.com/en/work/index.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.orugga.com/es/work/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orugga.com/en/work/index.html"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.orugga.com/es/work/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.orugga.com/es/work/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.orugga.com/en/work/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.orugga.com/en/work/index.html"/>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.orugga.com/en/work/fintech-lending.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.orugga.com/en/work/fintech-lending.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.orugga.com/es/work/fintech-lending.html"/>
