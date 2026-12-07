@@ -47,9 +47,9 @@
     /* Before/after comparison */
     .compare-grid { display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border-radius:16px;overflow:hidden; }
     .compare-cell { padding:14px 18px;background:#05070f;font-size:13px;line-height:1.6; }
-    .compare-cell.header { font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.03); }
-    .compare-cell.header.bad { color:rgba(255,100,100,0.7); }
-    .compare-cell.header.good { color:#6FBF8E; }
+    .compare-cell.col-head { font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.03); }
+    .compare-cell.col-head.bad { color:rgba(255,100,100,0.7); }
+    .compare-cell.col-head.good { color:#6FBF8E; }
     .compare-cell.bad { color:rgba(255,255,255,0.35); }
     .compare-cell.good { color:rgba(255,255,255,0.85); }
     /* Flow diagram */
@@ -118,8 +118,8 @@
     <div class="mb-10">
       <p class="section-label">Before and after</p>
       <div class="compare-grid mt-4">
-        <div class="compare-cell header bad">Before</div>
-        <div class="compare-cell header good">After</div>
+        <div class="compare-cell col-head bad">Before</div>
+        <div class="compare-cell col-head good">After</div>
         <div class="compare-cell bad">Manual review of each invoice</div>
         <div class="compare-cell good">Automatic ingestion via email or folder</div>
         <div class="compare-cell bad">Different handling per supplier format</div>
