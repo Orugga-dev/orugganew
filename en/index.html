@@ -41,20 +41,6 @@
   <meta name="twitter:description" content="Senior software engineering team with 20+ years. AI, mobile, and scalable platforms for LATAM and global companies.">
   <meta name="twitter:image" content="https://www.orugga.com/assets/img/og-image.jpg">
 
-  <!-- Tailwind (CDN) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
-          },
-        },
-      },
-    }
-  </script>
-
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +78,9 @@
     /* Keep hero content above canvas */
     .hero-content { position: relative; z-index: 1; }
   </style>
+
+  <!-- Tailwind (compilado: npm run build:css) -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
 </head>
 
 <body class="font-sans text-slate-100">

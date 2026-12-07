@@ -30,20 +30,6 @@
   <meta name="twitter:description" content="Fundada en 2005. Equipo senior de ingeniería confiado por Samsung, ESPN, BBVA y más.">
   <meta name="twitter:image" content="https://www.orugga.com/assets/img/og-image.jpg">
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial'],
-          },
-        },
-      },
-    }
-  </script>
-
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,6 +257,9 @@
       }
     }
   </style>
+
+  <!-- Tailwind (compilado: npm run build:css) -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
 </head>
 
 <body class="font-sans text-slate-100">
