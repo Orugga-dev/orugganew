@@ -9,17 +9,24 @@
   // /en/, /en/index.html, /es/, /es/index.html
   const isLangIndex = /\/(en|es)\/(?:index\.html)?$/.test(path);
 
+  // Case-study pages live one level deeper: /es/work/x.html, /en/work/x.html
+  const isWork = /\/(en|es)\/work\//.test(path);
+
+  // ROOT = prefix to reach the /es|/en folder's parent (site root); PAGES = prefix to reach the language folder
+  const ROOT = isWork ? "../../" : "../";
+  const PAGES = isWork ? "../" : "./";
+
   // Relative paths (GitHub Pages safe)
   const P = {
     // ✅ Language-specific partials (same structure/classes, only copy changes)
-    partialHeader: `../partials/${lang}/header.html`,
-    partialFooter: `../partials/${lang}/footer.html`,
+    partialHeader: `${ROOT}partials/${lang}/header.html`,
+    partialFooter: `${ROOT}partials/${lang}/footer.html`,
 
-    logo: "../assets/img/orugga_logo_white_transparent_wgreen.png",
+    logo: `${ROOT}assets/img/orugga_logo_white_transparent_wgreen.png`,
 
     // Keep it simple for now: language switch goes to the other language home.
     // (If later you add /es/services.html or /es/about-us.html, we can map per-page)
-    switchTo: isEN ? "../es/index.html" : "../en/index.html",
+    switchTo: `${ROOT}${isEN ? "es" : "en"}/index.html`,
   };
 
   /**
@@ -33,19 +40,19 @@
   function getRoutes(language) {
     if (language === "en") {
       return {
-        home: "./index.html",
-        services: "./services.html", // ✅ ALWAYS PAGE
-        about: "./about-us.html",    // ✅ ALWAYS PAGE
-        contact: "./contact.html",   // ✅ CONTACT PAGE
+        home: `${PAGES}index.html`,
+        services: `${PAGES}services.html`, // ✅ ALWAYS PAGE
+        about: `${PAGES}about-us.html`,    // ✅ ALWAYS PAGE
+        contact: `${PAGES}contact.html`,   // ✅ CONTACT PAGE
       };
     }
 
     // Spanish: keep consistent. If you don't have these pages in /es yet, adjust later.
     return {
-      home: "./index.html",
-      services: "./services.html",
-      about: "./about-us.html",
-      contact: "./contact.html",
+      home: `${PAGES}index.html`,
+      services: `${PAGES}services.html`,
+      about: `${PAGES}about-us.html`,
+      contact: `${PAGES}contact.html`,
     };
   }
 
@@ -157,47 +164,40 @@
       logo.alt = lang === "en" ? "Orugga logo" : "Logo de Orugga";
     }
 
-    const homeLink = headerHost.querySelector("[data-home]");
-    if (homeLink) homeLink.href = routes.home;
+    headerHost.querySelectorAll("[data-home]").forEach((a) => { a.href = routes.home; });
 
-    const navHome = headerHost.querySelector('[data-nav="home"]');
-    if (navHome) navHome.href = routes.home;
+    // Desktop + mobile nav links (several elements share each data-nav value)
+    headerHost.querySelectorAll("[data-nav]").forEach((a) => {
+      const key = a.getAttribute("data-nav");
+      if (routes[key]) a.href = routes[key];
+    });
 
-    const navServices = headerHost.querySelector('[data-nav="services"]');
-    if (navServices) navServices.href = routes.services;
-
-    const navAbout = headerHost.querySelector('[data-nav="about"]');
-    if (navAbout) navAbout.href = routes.about;
-
-    const navContact = headerHost.querySelector('[data-nav="contact"]');
-    if (navContact) navContact.href = routes.contact;
-
+    // On case-study pages no menu item is the "current page"
     const currentPage =
+      isWork ? null :
       path.includes("/services.html") ? "services" :
       path.includes("/about-us.html") ? "about" :
       path.includes("/contact.html") ? "contact" :
       "home";
 
     headerHost.querySelectorAll("[data-nav]").forEach((link) => {
-      if (link.getAttribute("data-nav") === currentPage) {
+      if (currentPage && link.getAttribute("data-nav") === currentPage) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
     });
 
-    const cta = headerHost.querySelector("[data-cta]");
-    if (cta) cta.href = routes.contact;
+    headerHost.querySelectorAll("[data-cta]").forEach((cta) => { cta.href = routes.contact; });
 
-    const langSwitch = headerHost.querySelector("[data-lang-switch]");
-    if (langSwitch) {
+    headerHost.querySelectorAll("[data-lang-switch]").forEach((langSwitch) => {
       langSwitch.href = P.switchTo;
       langSwitch.textContent = lang === "en" ? "ES" : "EN";
       langSwitch.setAttribute(
         "aria-label",
         lang === "en" ? "Switch site language to Spanish" : "Cambiar el idioma del sitio a inglés"
       );
-    }
+    });
 
     headerHost.querySelectorAll("[data-lang-current]").forEach((badge) => {
       badge.textContent = lang === "en" ? "EN" : "ES";
@@ -207,17 +207,10 @@
 
     /* ================= FOOTER ================= */
 
-    const fHome = footerHost.querySelector('[data-foot="home"]');
-    if (fHome) fHome.href = routes.home;
-
-    const fServices = footerHost.querySelector('[data-foot="services"]');
-    if (fServices) fServices.href = routes.services;
-
-    const fAbout = footerHost.querySelector('[data-foot="about"]');
-    if (fAbout) fAbout.href = routes.about;
-
-    const fContact = footerHost.querySelector('[data-foot="contact"]');
-    if (fContact) fContact.href = routes.contact;
+    footerHost.querySelectorAll("[data-foot]").forEach((a) => {
+      const key = a.getAttribute("data-foot");
+      if (routes[key]) a.href = routes[key];
+    });
 
     /* ================= INIT ================= */
 
