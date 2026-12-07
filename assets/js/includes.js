@@ -34,7 +34,7 @@
     partialHeader: `${ROOT}partials/${lang}/header.html`,
     partialFooter: `${ROOT}partials/${lang}/footer.html`,
 
-    logo: `${ROOT}assets/img/orugga_logo_white_transparent_wgreen.png`,
+    logo: `${ROOT}assets/img/orugga_logo_header.png`,
 
     // Language switch goes to the SAME page in the other language (same file name,
     // same work/ subfolder if applicable). Unknown paths fall back to that language's index.html.
