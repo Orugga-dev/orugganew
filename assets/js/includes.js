@@ -17,7 +17,7 @@
   const PAGES = isWork ? "../" : "./";
 
   // Known pages (same file names in /es and /en)
-  const KNOWN_PAGES = ["index", "services", "about-us", "contact"];
+  const KNOWN_PAGES = ["index", "services", "about-us", "contact", "demo"];
   const KNOWN_WORK = ["index", "adia", "cinemark-ticketing", "fintech-lending", "latin-energy-invoices"];
 
   // Path of the equivalent page inside the other language folder (relative to that folder)
@@ -197,6 +197,7 @@
       path.includes("/services.html") ? "services" :
       path.includes("/about-us.html") ? "about" :
       path.includes("/contact.html") ? "contact" :
+      path.includes("/demo.html") ? "" :
       "home";
 
     headerHost.querySelectorAll("[data-nav]").forEach((link) => {

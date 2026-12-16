@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070B14" />
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <title>Acceso privado | Orugga</title>
+  <meta name="description" content="Contenido privado de Orugga. Acceso con clave.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+
+  <style>
+    :root { color-scheme: dark; }
+    body { background: radial-gradient(1200px 600px at 10% 5%, rgba(16,185,129,0.10), transparent 55%), radial-gradient(800px 400px at 90% 15%, rgba(56,189,248,0.08), transparent 55%), #05070f; }
+    .noise { position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+    [hidden] { display:none !important; }
+    .section-label { font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#6FBF8E;margin-bottom:0.75rem; }
+    .insight-block { border-left:2px solid #6FBF8E;padding-left:1.25rem;margin:2rem 0; }
+    .first-badge { display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;border:1px solid rgba(111,191,142,0.15);border-radius:14px;background:rgba(111,191,142,0.04); }
+    .first-number { font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#6FBF8E;background:rgba(111,191,142,0.15);border-radius:6px;padding:3px 8px;white-space:nowrap;flex-shrink:0;margin-top:2px;min-width:1.5rem;text-align:center; }
+    .pill { display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#6FBF8E;border:1px solid rgba(111,191,142,0.3);border-radius:999px;padding:3px 10px; }
+    .gate-card { max-width:30rem;margin:0 auto;border:1px solid rgba(255,255,255,0.1);border-radius:16px;background:rgba(255,255,255,0.03);padding:2rem 1.5rem; }
+    @media (min-width:640px) { .gate-card { padding:2.5rem; } }
+    .field-wrap { position:relative;display:flex;align-items:stretch; }
+    .field { width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#fff;font:inherit;font-size:16px;padding:0 3.25rem 0 1rem; }
+    .field::placeholder { color:rgba(255,255,255,0.45); }
+    .eye { position:absolute;right:4px;top:4px;bottom:4px;width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:0;background:transparent;color:rgba(255,255,255,0.75);cursor:pointer; }
+    .eye:hover { background:rgba(255,255,255,0.08);color:#fff; }
+    .field:focus-visible, .eye:focus-visible, .act:focus-visible, .lnk:focus-visible, video:focus-visible { outline:2px solid #6FBF8E;outline-offset:2px; }
+    .act { display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;border-radius:999px;border:0;background:#fff;color:#000;font:inherit;font-size:14px;font-weight:600;padding:0 1.5rem;cursor:pointer;transition:background .2s; }
+    .act:hover { background:#f1f5f9; }
+    .act[disabled] { opacity:.7;cursor:progress; }
+    .act-sec { width:auto;background:rgba(255,255,255,0.05);color:#fff;border:1px solid rgba(255,255,255,0.15);min-height:44px;font-weight:500; }
+    .act-sec:hover { background:rgba(255,255,255,0.1); }
+    .spin { width:16px;height:16px;border-radius:50%;border:2px solid rgba(0,0,0,0.25);border-top-color:#000;animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .msg { min-height:1.5rem;margin-top:.75rem;font-size:14px;line-height:1.5;color:#fca5a5; }
+    .lnk { color:#6FBF8E;text-decoration:underline;text-underline-offset:3px; }
+    .lnk:hover { color:#8fd3aa; }
+    .media { position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#000;aspect-ratio:16/9; }
+    .media video { display:block;width:100%;height:100%;background:#000;object-fit:contain; }
+    .prog { margin-top:.9rem; }
+    .prog-bar { height:6px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden; }
+    .prog-fill { height:100%;width:0;background:#6FBF8E;border-radius:999px;transition:width .15s linear; }
+    .prog-txt { margin-top:.5rem;font-size:13px;color:rgba(255,255,255,0.7); }
+    .vid-err { margin-top:.9rem;font-size:14px;color:#fca5a5; }
+    @media (prefers-reduced-motion: reduce) { .spin { animation:none;border-top-color:rgba(0,0,0,0.25); } .prog-fill, .act, .back-link { transition:none; } }
+  </style>
+
+  <!-- Tailwind (compilado: npm run build:css) -->
+  <link rel="stylesheet" href="../assets/css/tailwind.css" />
+</head>
+
+<body class="font-sans text-slate-100">
+  <div class="noise"></div>
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-4xl px-6 pt-20 md:pt-28 pb-24">
+
+    <section id="gate" aria-labelledby="gate-h">
+      <div class="gate-card">
+        <h1 id="gate-h" class="text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-tight">Contenido privado</h1>
+        <p class="mt-4 text-slate-300 leading-relaxed">Esta página es solo para quienes recibieron la clave.</p>
+        <form id="f" class="mt-6" novalidate autocomplete="off"
+          data-bad="La clave no es correcta. Revisala e intentá de nuevo." data-net="No se pudo cargar el contenido. Revisá tu conexión e intentá de nuevo." data-busy="Abriendo…" data-go="Entrar"
+          data-show="Mostrar clave" data-hide="Ocultar clave" data-nocrypto="Este navegador no permite abrir el contenido protegido. Probá con una versión actual de Chrome, Edge, Firefox o Safari, en una conexión segura (https).">
+          <label for="k" class="block text-sm font-medium text-slate-200 mb-2">Clave de acceso</label>
+          <div class="field-wrap">
+            <input id="k" name="k" class="field" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="msg">
+            <button type="button" id="eye" class="eye" aria-controls="k" aria-pressed="false" aria-label="Mostrar clave">
+              <svg id="eye-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+            </button>
+          </div>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+          <button type="submit" id="go" class="act mt-2"><span id="go-t">Entrar</span></button>
+        </form>
+        <p class="mt-5 text-sm text-slate-400"><a class="lnk" href="./contact.html">¿No tenés la clave? Escribinos.</a></p>
+      </div>
+      <noscript><p class="mt-6 text-center text-slate-300">Esta página necesita JavaScript para pedir la clave.</p></noscript>
+    </section>
+
+    <div id="content" hidden>
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <span class="pill" data-t="etiqueta"></span>
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight" data-t="titulo"></h1>
+      <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-2xl" data-t="bajada"></p>
+
+      <hr style="border-color:rgba(255,255,255,0.08);margin:3rem 0;">
+
+      <div class="mb-12">
+        <p class="section-label" data-t="req_titulo"></p>
+        <div id="req" class="space-y-4 text-slate-300 leading-relaxed"></div>
+      </div>
+
+      <div class="mb-12">
+        <p class="section-label" data-t="lista_titulo"></p>
+        <div id="lista" class="space-y-3"></div>
+      </div>
+
+      <div class="mb-12">
+        <p class="section-label" data-t="video_titulo"></p>
+        <p class="text-sm text-slate-400 leading-relaxed mb-4" data-t="video_texto"></p>
+        <div class="media"><video id="v" playsinline preload="metadata"></video></div>
+        <div id="prog" class="prog">
+          <div class="prog-bar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill" id="pfill"></div></div>
+          <p class="prog-txt" id="ptxt" aria-live="off"></p>
+        </div>
+        <p id="verr" class="vid-err" role="alert" hidden></p>
+      </div>
+
+      <div class="mt-10 text-center">
+        <button type="button" id="out" class="act act-sec" data-t="salir"></button>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="siteFooter"></div>
+  <script src="../assets/js/includes.js"></script>
+  <script src="../assets/js/p.js"></script>
+</body>
+</html>
