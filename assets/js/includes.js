@@ -2,7 +2,9 @@
   const path = location.pathname;
 
   // Detect language based on URL folder
-  const isEN = path.includes("/en/");
+  // (404.html is served at any URL, so there the language comes from <html lang>)
+  const is404 = document.documentElement.hasAttribute("data-404");
+  const isEN = is404 ? document.documentElement.lang === "en" : path.includes("/en/");
   const lang = isEN ? "en" : "es";
 
   // Detect if current page is language index
@@ -193,6 +195,7 @@
 
     // Work index and case-study pages all highlight "work"
     const currentPage =
+      is404 ? null :
       isWork ? "work" :
       path.includes("/services.html") ? "services" :
       path.includes("/about-us.html") ? "about" :

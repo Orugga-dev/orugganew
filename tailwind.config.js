@@ -6,6 +6,7 @@ module.exports = {
     './es/**/*.html',
     './en/**/*.html',
     './partials/**/*.html',
+    './404.html',
     './assets/js/**/*.js',
   ],
   theme: {
